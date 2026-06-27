@@ -1,0 +1,88 @@
+/* ===========================================================================
+   Portfolio theme — matches the other projects:
+   indigo→purple gradient header w/ glow blobs, card top stripe + hover lift,
+   fade-in-up answer, gradient button.
+   =========================================================================== */
+:host {
+  --indigo: #4f46e5;
+  --purple: #7c3aed;
+  --indigo-deep: #4338ca;
+  --purple-deep: #6d28d9;
+  --stripe: #3b82f6;            /* card top stripe (blue from the amber/blue/emerald set) */
+  --ink: #1e293b;
+  --muted: #64748b;
+  --bg: #f6f7fb;
+  display: block;
+  background: var(--bg);
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+/* --- Hero / header --- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--indigo-deep), var(--purple-deep));
+  color: #fff;
+  padding: 3rem 1rem 3.5rem;
+  text-align: center;
+}
+.hero-inner { position: relative; z-index: 1; }
+.hero h1 { margin: 0; font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; }
+.hero .sub { margin: .5rem 0 0; opacity: .85; }
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; z-index: 0;
+}
+.blob-a { width: 280px; height: 280px; background: #818cf8; top: -90px; left: -60px; }
+.blob-b { width: 240px; height: 240px; background: #c084fc; bottom: -90px; right: -40px; }
+
+/* --- Layout --- */
+.wrap { max-width: 640px; margin: -2rem auto 3rem; padding: 0 1rem; }
+
+/* --- Card with top stripe + hover lift --- */
+.card {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.5rem 1.4rem 1.6rem;
+  box-shadow: 0 10px 30px rgba(2, 6, 23, .08);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.card::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  border-radius: 16px 16px 0 0; background: var(--stripe);
+}
+.card:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(2, 6, 23, .12); }
+
+.lbl { display: block; font-weight: 600; margin: .85rem 0 .35rem; font-size: .85rem; color: var(--muted); }
+.input, .select {
+  width: 100%; padding: .7rem .8rem; border: 1px solid #d8dee9; border-radius: 10px;
+  font: inherit; box-sizing: border-box; background: #fff; color: var(--ink);
+}
+.input:focus, .select:focus { outline: none; border-color: var(--indigo); box-shadow: 0 0 0 3px rgba(79, 70, 229, .15); }
+
+/* --- Gradient button --- */
+.btn {
+  margin-top: 1.1rem; width: 100%; padding: .8rem 1.2rem; border: 0; border-radius: 10px;
+  background: linear-gradient(135deg, var(--indigo), var(--purple));
+  color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;
+  transition: filter .15s ease, transform .1s ease;
+}
+.btn:hover:not(:disabled) { filter: brightness(1.07); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: .65; cursor: default; }
+
+/* --- Answer with fade-in-up --- */
+.answer {
+  margin-top: 1.2rem; padding: 1rem 1.1rem; background: #f8fafc;
+  border: 1px solid #eef2f7; border-radius: 12px; white-space: pre-wrap; line-height: 1.5;
+  animation: fadeInUp .4s ease both;
+}
+.error { margin-top: 1.2rem; color: #b91c1c; font-weight: 600; animation: fadeInUp .4s ease both; }
+.disclaimer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 1.2rem; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}

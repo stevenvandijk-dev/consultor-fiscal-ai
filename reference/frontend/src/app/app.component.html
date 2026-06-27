@@ -1,0 +1,32 @@
+<header class="hero">
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="hero-inner">
+    <h1>Consultor Fiscal AI</h1>
+    <p class="sub">Preguntas sobre impuestos en España — en NL, ES of EN.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <label class="lbl">Idioma / Taal / Language</label>
+    <select [(ngModel)]="language" class="select">
+      <option value="es">Español</option>
+      <option value="nl">Nederlands</option>
+      <option value="en">English</option>
+    </select>
+
+    <label class="lbl">Tu pregunta</label>
+    <textarea [(ngModel)]="question" rows="4" class="input"
+      placeholder="Ej: ¿Qué es el modelo 303 y cuándo se presenta?"></textarea>
+
+    <button class="btn" (click)="send()" [disabled]="loading">
+      {{ loading ? 'Pensando…' : 'Preguntar' }}
+    </button>
+
+    <div class="answer" *ngIf="answer">{{ answer }}</div>
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </section>
+
+  <p class="disclaimer">Orientación general, no asesoramiento vinculante.</p>
+</main>
